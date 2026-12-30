@@ -45,32 +45,6 @@ export default defineConfig({
     }),
   ],
 
-  security: {
-    csp: {
-      scriptDirective: {
-        resources: ["'self'", 'https://challenges.cloudflare.com/'],
-        hashes: [
-          'sha256-DM9XG5j3Cq8vV1FID8Cg7QSl0NKUzjt2nSHp46enKeM=', // All pages
-          'sha256-iXwVWt4uJxG0pMSDmzm7MOH1KBdFoeGAvRSqZV6Jzwo=', // index
-        ],
-      },
-      styleDirective: {
-        resources: ["'self'"],
-        hashes: [],
-      },
-      directives: [
-        "default-src 'self'",
-        "img-src 'self'",
-        "font-src 'self'",
-        "object-src 'none'",
-        "base-uri 'self'",
-        `form-action 'self' ${formEndpointOrigin}/`,
-        `connect-src 'self' ${formEndpointOrigin}/`,
-        "frame-src 'self' https://challenges.cloudflare.com/",
-        'upgrade-insecure-requests',
-      ],
-    },
-  },
 
   markdown: {
     syntaxHighlight: 'prism',
