@@ -3,8 +3,6 @@ import alpinejs from '@astrojs/alpinejs';
 import sitemap from '@astrojs/sitemap';
 import compress from '@playform/compress';
 import tailwindcss from '@tailwindcss/vite';
-import { loadEnv } from 'vite';
-import { defaultLocale, locales, prefixDefaultLocale } from '@i18n/utils';
 
 
 
@@ -12,8 +10,6 @@ const formEndpointOrigin = new URL(FORM_ENDPOINT).origin;
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://cjoyau.github.io',
-  base: '/blast/',
 
   fonts: [
     {
@@ -25,13 +21,6 @@ export default defineConfig({
     },
   ],
 
-  i18n: {
-    defaultLocale,
-    locales,
-    routing: {
-      prefixDefaultLocale,
-    },
-  },
 
   image: {
     responsiveStyles: false,
@@ -41,12 +30,7 @@ export default defineConfig({
     alpinejs({
       entrypoint: '/src/scripts/entrypoint',
     }),
-    sitemap({
-      i18n: {
-        defaultLocale,
-        locales: Object.fromEntries(locales.map((locale) => [locale, locale])),
-      },
-    }),
+
     compress({
       CSS: false,
       HTML: {
